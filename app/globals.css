@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -23,4 +25,45 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@media print {
+  /* Sembunyikan semua elemen bertanda no-print */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Sembunyikan seluruh body */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Tampilkan hanya area struk */
+  .print-receipt,
+  .print-receipt * {
+    visibility: visible;
+  }
+
+  /* Posisikan struk di pojok kiri atas */
+  .print-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 80mm; /* lebar struk thermal */
+    margin: 0 auto;
+    padding: 5mm;
+    box-shadow: none !important;
+    background: white !important;
+  }
+
+  /* Background putih untuk print */
+  body {
+    background: white !important;
+  }
+
+  /* Ukuran kertas */
+  @page {
+    margin: 5mm;
+  }
 }

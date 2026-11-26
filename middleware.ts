@@ -5,8 +5,10 @@ import { verifyToken } from '@/lib/jwt'; // Pastikan @/lib/jwt
 export async function middleware(req: NextRequest) {
   const token = req.cookies.get('auth_token')?.value;
   const { pathname } = req.nextUrl;
-
-  const isProtected = pathname.startsWith('/dashboard');
+  const isProtected =
+    pathname.startsWith('/dashboard') ||
+    pathname.startsWith('/items') ||
+    pathname.startsWith('/movements');
   const isAuthPage = pathname === '/login' || pathname === '/register';
 
   if (isProtected) {
@@ -30,5 +32,11 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/login', '/register'],
+  matcher: [
+    '/dashboard/:path*',
+    '/items/:path*',
+    '/movements/:path*',
+    '/login',
+    '/register',
+  ],
 };
