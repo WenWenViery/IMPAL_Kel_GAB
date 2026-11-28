@@ -1,28 +1,46 @@
-# InventarisAI (DATA-IN)
+# InventarisAI
 
-Aplikasi pendataan inventaris barang dengan fitur AI OCR untuk membaca nota otomatis.
+Aplikasi pendataan inventaris barang dengan fitur AI OCR (Optical Character Recognition) untuk membaca nota secara otomatis.
 
-## Status Progres
+## 📋 Deskripsi
+
+InventarisAI dirancang untuk membantu UMKM, toko, dan gudang kecil dalam mengelola inventaris secara digital. Pengguna dapat mencatat barang masuk/keluar dengan tombol +/− yang seamless, mencetak struk dalam format PDF, dan melihat statistik real-time di dashboard.
+
+## ✨ Fitur Utama
 
 | Fitur | Status |
 |---|:---:|
-| Login + Register + Logout | ✅ |
-| Dashboard | ✅ |
-| CRUD Barang | ⏳ |
-| Pergerakan Stok | ⏳ |
-| Cetak Struk PDF | ⏳ |
-| AI OCR Nota | ⏳ |
+| Autentikasi (Register, Login, Logout) | ✅ |
+| Dashboard dengan statistik real-time | ✅ |
+| CRUD Barang (tambah, edit, hapus, cari) | ✅ |
+| Pergerakan Stok (barang masuk/keluar) | ✅ |
+| Tombol `+` / `−` seamless untuk transaksi | ✅ |
+| Validasi stok otomatis | ✅ |
+| Riwayat pergerakan stok (filter & search) | ✅ |
+| Cetak struk PDF per transaksi | ✅ |
+| Dark mode (persisten + deteksi OS) | ✅ |
+| Peringatan stok rendah | ✅ |
+| **AI OCR Nota (Gemini)** | ⏳ Planned |
 
-## Tech Stack
+## 🛠️ Tech Stack
 
-- Next.js 14 (App Router) + TypeScript
-- Tailwind CSS
-- PostgreSQL
-- bcryptjs + jose (JWT)
+- **Framework:** Next.js 16 (App Router)
+- **Bahasa:** TypeScript
+- **Styling:** Tailwind CSS (dark mode support)
+- **Database:** PostgreSQL 16+
+- **Auth:** bcryptjs + jose (JWT HTTP-only cookie)
+- **Validasi:** Zod (server-side)
+- **AI (planned):** Google Gemini 1.5 Flash
 
-## Setup Development
+## 🚀 Cara Menjalankan
 
-### 1. Clone & Install
+### 1. Prasyarat
+
+- Node.js 20+
+- PostgreSQL 16+
+- Browser modern (Chrome/Firefox/Edge/Safari)
+
+### 2. Clone & Install
 
 ```bash
 git clone https://github.com/WenWenViery/IMPAL_Kel_GAB.git
